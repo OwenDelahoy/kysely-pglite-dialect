@@ -8,18 +8,12 @@
     "type": "git",
     "url": "https://github.com/czeidler/kysely-pglite-dialect"
   },
-  "main": "./dist/index.js",
-  "module": "./dist/index.mjs",
-  "types": "./dist/index.d.ts",
+  "types": "./src/index.ts",
   "exports": {
-    ".": {
-      "import": "./dist/index.mjs",
-      "require": "./dist/index.js"
-    }
+    ".": "./src/index.ts"
   },
   "scripts": {
     "build": "tsup",
-    "prepare": "tsup",
     "typecheck": "tsc --noEmit",
     "test": "ava"
   },
@@ -40,5 +34,6 @@
   "peerDependencies": {
     "@electric-sql/pglite": "^0.2.0 || ^0.3.0 || ^0.4.0",
     "kysely": ">=0.23.0"
-  }
+  },
+  "type": "module"
 }

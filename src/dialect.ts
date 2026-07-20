@@ -13,7 +13,7 @@ import {
 } from "kysely"
 import { PGlite } from "@electric-sql/pglite"
 import type { PGliteWorker } from "@electric-sql/pglite/worker"
-import { PGliteConnection } from "connection"
+import { PGliteConnection } from "./connection"
 
 export class PGliteDialect implements Dialect {
   constructor(private readonly pgLite: PGlite | PGliteWorker) {}
