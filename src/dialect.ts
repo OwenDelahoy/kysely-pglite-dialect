@@ -1,17 +1,17 @@
 import {
   CompiledQuery,
-  DatabaseConnection,
-  DatabaseIntrospector,
-  Dialect,
-  Driver,
-  Kysely,
+  type DatabaseConnection,
+  type DatabaseIntrospector,
+  type Dialect,
+  type Driver,
+  type Kysely,
   PostgresAdapter,
   PostgresIntrospector,
   PostgresQueryCompiler,
-  QueryCompiler,
-  TransactionSettings,
+  type QueryCompiler,
+  type TransactionSettings,
 } from "kysely"
-import { PGlite } from "@electric-sql/pglite"
+import type { PGlite } from "@electric-sql/pglite"
 import type { PGliteWorker } from "@electric-sql/pglite/worker"
 import { PGliteConnection } from "./connection"
 

@@ -1,5 +1,5 @@
-import { CompiledQuery, DatabaseConnection, QueryResult } from "kysely"
-import { PGlite } from "@electric-sql/pglite"
+import { type CompiledQuery, type DatabaseConnection, type QueryResult } from "kysely"
+import type { PGlite } from "@electric-sql/pglite"
 import type { PGliteWorker } from "@electric-sql/pglite/worker"
 
 export class PGliteConnection implements DatabaseConnection {
