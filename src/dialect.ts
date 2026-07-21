@@ -1,5 +1,4 @@
 import {
-  CompiledQuery,
   type DatabaseConnection,
   type DatabaseIntrospector,
   type Dialect,
@@ -78,27 +77,23 @@ class PGliteDriver implements Driver {
     next(this.connection)
   }
 
+  // Delegated rather than issued as `begin`/`commit` statements: PGlite holds
+  // its transaction lock for the span of a `transaction()` callback and for
+  // nothing else, and only a lock held across the whole block keeps two
+  // PGliteWorker tabs from interleaving on the leader's one session.
   async beginTransaction(
     conn: PGliteConnection,
     settings: TransactionSettings,
   ): Promise<void> {
-    if (settings.isolationLevel) {
-      await conn.executeQuery(
-        CompiledQuery.raw(
-          `start transaction isolation level ${settings.isolationLevel}`,
-        ),
-      )
-    } else {
-      await conn.executeQuery(CompiledQuery.raw("begin"))
-    }
+    await conn.beginTransaction(settings)
   }
 
   async commitTransaction(conn: PGliteConnection): Promise<void> {
-    await conn.executeQuery(CompiledQuery.raw("commit"))
+    await conn.commitTransaction()
   }
 
   async rollbackTransaction(conn: PGliteConnection): Promise<void> {
-    await conn.executeQuery(CompiledQuery.raw("rollback"))
+    await conn.rollbackTransaction()
   }
 
   async destroy(): Promise<void> {
